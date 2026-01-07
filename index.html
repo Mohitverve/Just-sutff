@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hi Babyyy- Wanna get angry on me? Then here you go</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #fde2e4, #f3d1f4, #e0c3fc);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 14px 22px;
+            border-radius: 18px;
+            font-size: 1.05rem;
+            color: #555;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .reason {
+            position: absolute;
+            max-width: 220px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.4;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+            animation: popIn 0.35s ease;
+            pointer-events: none;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Floating dots (ambient) */
+        .dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 50%;
+            animation: float 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(110vh);
+            }
+
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hint" id="hint">Tap anywhere.</div>
+
+    <script>
+        const reasons = [
+            "I love how you get get so cute when you are angry but want attention",
+            "I love your cute cheeks.",
+            "I love that naughty smile of yours",
+            "I love your eyes, it reminds me of our universe",
+            "Your anger makes my heart skip a beat",
+            "You are the hottest women alive.",
+            "Goddess? Mommy? Sorry? Mommy?",
+            "Come here baby let give you a hug",
+            "My goood little princess you are",
+            "Your voice , an angel might get shy as well",
+            "Baat nahi krogi? Ro dugaaaaa",
+            "What is your command for me , your highness?",
+            "All hail my cutuuu babyyyyyy.",
+            "Long drive pe le chalu jaanu tumhe?",
+            "I can kiss your feet to prove my love",
+            "you are the most beautiful thing to ever happen to me",
+
+
+        ];
+
+        const hint = document.getElementById("hint");
+
+        document.body.addEventListener("click", (e) => {
+            if (hint) {
+                hint.style.opacity = "0";
+                setTimeout(() => hint.remove(), 300);
+            }
+
+            const reason = document.createElement("div");
+            reason.className = "reason";
+            reason.textContent =
+                reasons[Math.floor(Math.random() * reasons.length)];
+
+            const offsetX = Math.min(e.clientX, window.innerWidth - 240);
+            const offsetY = Math.min(e.clientY, window.innerHeight - 120);
+
+            const rotation = (Math.random() * 6 - 3).toFixed(1);
+
+            reason.style.left = offsetX + "px";
+            reason.style.top = offsetY + "px";
+            reason.style.transform = `rotate(${rotation}deg)`;
+
+            document.body.appendChild(reason);
+        });
+
+        // Ambient floating dots
+        for (let i = 0; i < 18; i++) {
+            const dot = document.createElement("div");
+            dot.className = "dot";
+            dot.style.left = Math.random() * 100 + "vw";
+            dot.style.animationDuration = 6 + Math.random() * 6 + "s";
+            dot.style.opacity = Math.random();
+            document.body.appendChild(dot);
+        }
+    </script>
+
+</body>
+
+</html>
